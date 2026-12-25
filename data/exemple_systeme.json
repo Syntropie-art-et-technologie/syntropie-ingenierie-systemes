@@ -1,0 +1,23 @@
+{
+  "nom": "Ligne de conditionnement — cellule de tri par vision",
+  "exigences": [
+    {"id": "EX-01", "texte": "Trier 600 pièces par heure avec un taux d'erreur inférieur à 1 %", "source": "Direction de production", "priorite": "doit"},
+    {"id": "EX-02", "texte": "Tracer chaque pièce rejetée avec son image et son motif", "source": "Qualité", "priorite": "doit"},
+    {"id": "EX-03", "texte": "Alerter l'opérateur en moins de 5 secondes en cas de dérive", "source": "Exploitation", "priorite": "devrait"}
+  ],
+  "fonctions": [
+    {"id": "F-01", "nom": "Capturer l'image de chaque pièce", "exigences": ["EX-01"]},
+    {"id": "F-02", "nom": "Classer la pièce par modèle de vision", "exigences": ["EX-01", "EX-02"]},
+    {"id": "F-03", "nom": "Journaliser les rejets et superviser la dérive", "exigences": ["EX-02", "EX-03"]}
+  ],
+  "composants": [
+    {"id": "C-01", "nom": "Caméra industrielle", "fonctions": ["F-01"]},
+    {"id": "C-02", "nom": "Module de vision embarqué", "fonctions": ["F-02"]},
+    {"id": "C-03", "nom": "Superviseur de ligne", "fonctions": ["F-03"]}
+  ],
+  "interfaces": [
+    {"id": "I-01", "de": "C-01", "vers": "C-02", "nature": "données", "description": "Flux d'images horodatées"},
+    {"id": "I-02", "de": "C-02", "vers": "C-03", "nature": "signal", "description": "Verdicts de tri et scores de confiance"},
+    {"id": "I-03", "de": "C-03", "vers": "C-01", "nature": "signal", "description": "Paramètres d'exposition adaptés à la dérive"}
+  ]
+}
